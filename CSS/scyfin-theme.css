@@ -1391,8 +1391,8 @@ header.MuiPaper-elevation>div:nth-child(1)>div:nth-child(1)>a:nth-child(1) {
 
 /* wrap content around series poster */
 @media (min-width: 900px) {
-    .layout-desktop .itemDetailPage:not(.hide):has(#listChildrenCollapsible:not(.hide)) .detailPagePrimaryContainer {
-            display: grid;
+    .layout-desktop .itemDetailPage .detailPagePrimaryContainer {
+        display: grid;
         grid-template-areas:"ribbon   ribbon"
                             "image    scontent"
                             "image    tselection"
@@ -1400,12 +1400,13 @@ header.MuiPaper-elevation>div:nth-child(1)>div:nth-child(1)>a:nth-child(1) {
                             "image    nextup"
                             "image    children"
                             "image    citems"
-                            "image    pguide";
+                            "image    pguide" 
+                            "image    person" !important;
         grid-template-rows: repeat(7, auto);
         grid-template-columns: minmax(auto, 18.3vw) 1fr;
     }
 
-    .layout-desktop .itemDetailPage:not(.hide):has(#listChildrenCollapsible:not(.hide)) .detailImageContainer.hide-mobile {
+    .layout-desktop .itemDetailPage .detailImageContainer.hide-mobile {
         grid-area: image;
         position: sticky;
         top: 90px;
@@ -1413,21 +1414,88 @@ header.MuiPaper-elevation>div:nth-child(1)>div:nth-child(1)>a:nth-child(1) {
         margin-bottom: 2.75vw !important;
     }
 
-    .layout-desktop .itemDetailPage:not(.hide):has(#listChildrenCollapsible:not(.hide)) .nextUpSection.verticalSection.detailVerticalSection,
-    .layout-desktop .itemDetailPage:not(.hide):has(#listChildrenCollapsible:not(.hide)) .verticalSection.detailVerticalSection {
+    .layout-desktop .itemDetailPage .nextUpSection.verticalSection.detailVerticalSection,
+    .layout-desktop .itemDetailPage #listChildrenCollapsible.verticalSection.detailVerticalSection,
+    .layout-desktop .itemDetailPage .jellyseerr-person-discovery-section{
         margin-left: 2.1vw;
-    }
-
-    .layout-desktop .itemDetailPage:not(.hide):has(#listChildrenCollapsible:not(.hide)) .verticalSection.detailVerticalSection.verticalSection-extrabottompadding{
-        margin-left: 1vw;
     }
 }
 /* -------- */
 
 /* movie info list */
-.layout-desktop .itemDetailPage:not(.hide):has(#listChildrenCollapsible.hide) .detailSection .itemDetailsGroup {
+.layout-desktop .itemDetailPage .detailSection .itemDetailsGroup {
     margin-bottom: 1.5vw;
 }
+
+
+/* jellyfin enhanced */
+@media (min-width: 900px) { 
+     /* discovery person (wrap conten) */
+    .layout-desktop .itemDetailPage .jellyseerr-join-jump.jellyseerr-join-jump-start,
+    .layout-desktop .itemDetailPage .jellyseerr-person-discovery-section .jellyseerr-discovery-header .sectionTitle-cards{
+        display: none;
+    }
+    
+    .layout-desktop .itemDetailPage .jellyseerr-person-discovery-section {
+        grid-area: person;
+    }
+        /* discovery person nav */
+        .layout-desktop .itemDetailPage .jellyseerr-person-discovery-section .jellyseerr-discovery-header {
+            border-image: unset;
+            clip-path: none !important;
+            --jellyseerr-line: none;
+        }
+    
+            .jellyseerr-discovery-header .jellyseerr-filter-btn.emby-tab-button-active {
+                text-decoration: none;
+                border-radius: 100px;
+                background: var(--jf-palette-Button-inheritContainedBg, #424242);
+                color: var(--jf-palette-text-secondary, hsla(0, 0%, 100%, .7));
+            }
+    
+            .jellyseerr-discovery-header .jellyseerr-filter-btn.emby-tab-button-active:hover {
+                color: var(--jf-palette-text-secondary, hsla(0, 0%, 100%, .7)) !important;
+                background: var(--jf-palette-Button-inheritContainedHoverBg, #616161);
+            }
+    
+            .jellyseerr-discovery-header[data-stuck] .jellyseerr-filter-btn.emby-tab-button.emby-button,
+            .jellyseerr-discovery-header[data-stuck] button.jellyseerr-sort-btn.emby-tab-button.emby-button{
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+    
+                button.jellyseerr-filters-btn.emby-tab-button.emby-button {
+                    order: 1;
+                    border-radius: 100px;
+                    backdrop-filter: blur(var(--blur));
+                    display: block;
+                    padding: 0px 14px;
+                    position: relative;
+                    right: -13px;
+                }
+    
+    .layout-desktop .itemDetailPage .jellyseerr-person-discovery-section .jellyseerr-discovery-header .jellyseerr-discovery-meta::before {
+        opacity: 0;
+    }
+}
+
+/* review-fix (enhanced) */
+.layout-desktop .detailPageWrapperContainer .detailSectionContent,
+.layout-desktop .detailPageWrapperContainer .detailSectionContent .tmdb-reviews-section {
+    overflow: hidden;
+}
+
+    .layout-desktop .detailPageWrapperContainer .detailSectionContent .tmdb-reviews-section .tmdb-review-card {
+        border-left: unset;
+    }
+
+            .layout-desktop .detailPageWrapperContainer .detailSectionContent .tmdb-reviews-section .tmdb-review-rating {
+                padding: 5px 10px 7px 7px;
+                border-radius: 12px;
+            }
+/* -------- */
+
 
 /* mobile */
 @media (max-width: 900px) {
@@ -1459,5 +1527,10 @@ header.MuiPaper-elevation>div:nth-child(1)>div:nth-child(1)>a:nth-child(1) {
     /* background spacing fix */
     .layout-mobile .itemBackdrop {
         margin-top: -70px !important;
+    }
+
+    /* discovery person static*/
+    .layout-mobile .itemDetailPage .jellyseerr-person-discovery-section .jellyseerr-discovery-header {
+        position: static;
     }
 }
